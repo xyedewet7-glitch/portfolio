@@ -306,11 +306,66 @@ textarea {
   font-size: 0.92rem;
 }
 
-.hero-card {
-  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+.hero-jumpnav {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem 1.25rem;
+}
+
+.hero-jumpnav-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-jumpnav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero-jumpnav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  border-radius: 28px;
+  background: rgba(255,255,255,0.04);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-jumpnav-links a span {
+  color: var(--accent-strong);
+  transition: transform 0.25s ease;
+}
+
+.hero-jumpnav-links a:hover,
+.hero-jumpnav-links a:focus-visible {
+  background: rgba(255, 77, 77, 0.14);
+  border-color: rgba(255, 77, 77, 0.45);
+  transform: translateY(-2px);
+}
+
+.hero-jumpnav-links a:hover span,
+.hero-jumpnav-links a:focus-visible span {
+  transform: translateX(3px);
+}
+
+.hero-card {
   padding: 1.5rem;
+  border-radius: 28px;
   box-shadow: var(--shadow);
 }
 
@@ -363,7 +418,7 @@ textarea {
 }
 
 .section {
-  padding: 3.5rem 0;
+  padding: 4.5rem 0;
 }
 
 .section-alt {
@@ -372,7 +427,7 @@ textarea {
 
 .section-heading {
   max-width: 760px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .section-heading h2,
@@ -391,7 +446,7 @@ textarea {
 .pricing-grid,
 .timeline {
   display: grid;
-  gap: 1.2rem;
+  gap: 1.6rem;
 }
 
 .services-grid {
@@ -427,7 +482,7 @@ textarea {
 .review-card,
 .pricing-card,
 .timeline-item {
-  padding: 1.3rem;
+  padding: 1.6rem;
 }
 
 .service-card,
@@ -497,18 +552,18 @@ textarea {
 }
 
 .portfolio-card {
-  padding: 1rem;
+  padding: 1.3rem;
   display: grid;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .screenshot-stack {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.7rem;
 }
 
 .mock-window {
-  min-height: 80px;
+  min-height: 90px;
   flex: 1;
   min-width: 0;
   border-radius: 14px;
@@ -516,11 +571,11 @@ textarea {
   background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
   display: grid;
   place-items: center;
-  padding: 0.6rem;
+  padding: 0.8rem;
   color: #ffffff;
   text-align: center;
-  font-size: 0.78rem;
-  line-height: 1.3;
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 .mock-window.desktop {
@@ -814,6 +869,50 @@ textarea {
   transform: translateY(0);
 }
 
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 200;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 77, 77, 0.45);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(255, 77, 77, 0.35);
+}
+
+@media (max-width: 720px) {
+  .back-to-top {
+    right: 1.1rem;
+    bottom: 1.1rem;
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .contact-grid,
@@ -870,19 +969,15 @@ textarea {
   .review-grid,
   .pricing-grid,
   .portfolio-grid,
+  .services-grid,
+  .industries-grid,
   .timeline {
     grid-template-columns: 1fr;
   }
 
-  .services-grid,
-  .industries-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem;
-  }
-
   .service-card,
   .industry-card {
-    padding: 1rem;
+    padding: 1.4rem;
   }
 
   .audit-shell {
@@ -938,7 +1033,7 @@ body {
 
 @media (max-width: 960px) {
   .section {
-    padding: 3rem 0;
+    padding: 3.5rem 0;
   }
 
   .founder-photo {
@@ -952,7 +1047,7 @@ body {
   }
 
   .section {
-    padding: 2.5rem 0;
+    padding: 3rem 0;
   }
 
   .hero h1 {
@@ -971,6 +1066,18 @@ body {
   .trust-badges {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .hero-jumpnav {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+  }
+
+  .hero-jumpnav-links a {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
   }
 
   .timeline {
@@ -1098,6 +1205,20 @@ body {
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="container">
+          <nav class="hero-jumpnav reveal" aria-label="Jump to section">
+            <span class="hero-jumpnav-label">Jump straight to:</span>
+            <div class="hero-jumpnav-links">
+              <a href="#services">Services <span aria-hidden="true">→</span></a>
+              <a href="#industries">Industries <span aria-hidden="true">→</span></a>
+              <a href="#portfolio">Projects <span aria-hidden="true">→</span></a>
+              <a href="#pricing">Pricing <span aria-hidden="true">→</span></a>
+              <a href="#faq">FAQ <span aria-hidden="true">→</span></a>
+              <a href="#contact">Contact <span aria-hidden="true">→</span></a>
+            </div>
+          </nav>
         </div>
       </section>
 
@@ -1596,6 +1717,10 @@ body {
       </div>
     </footer>
 
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+      <span aria-hidden="true">↑</span>
+    </button>
+
     <script>
 const navToggle = document.querySelector('.nav-toggle');
 const siteNav = document.querySelector('.site-nav');
@@ -1641,6 +1766,18 @@ forms.forEach((form) => {
     }
   });
 });
+
+const backToTop = document.getElementById('backToTop');
+if (backToTop) {
+  const toggleBackToTop = () => {
+    backToTop.classList.toggle('is-visible', window.scrollY > 600);
+  };
+  toggleBackToTop();
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
 
     </script>
   </body>
